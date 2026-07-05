@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Work — GREY</title>
+<meta name="description" content="A breakdown of the research, structure and visual design decisions behind the GREY reference site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="main-nav">
+      <a href="index.html" class="brand">G<span>REY</span></a>
+      <button class="nav-toggle" aria-label="Toggle menu">MENU</button>
+      <ul class="nav-links">
+            <li><a href="index.html">GREY</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="m4.html">M4 Carbine</a></li>
+            <li><a href="taurus.html">Taurus</a></li>
+            <li><a href="ballistics.html">Ballistics</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="blog.html">Field Notes</a></li>
+            <li><a href="mywork.html" class="active">My Work</a></li>
+            <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <div class="page-header">
+    <div class="wrap">
+      <span class="eyebrow">Portfolio</span>
+      <h1>My work on this project.</h1>
+      <p>A breakdown of the research, structure and design decisions behind GREY, built as a university assignment.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap grid-3">
+      <div class="dossier" data-file="WRK-01">
+        <div class="dossier-top"><h3 style="font-size:20px;">Research</h3></div>
+        <p class="desc">Cross-referenced manufacturer data, historical records and technical glossaries to build accurate, source-consistent spec sheets for each dossier.</p>
+      </div>
+      <div class="dossier" data-file="WRK-02">
+        <div class="dossier-top"><h3 style="font-size:20px;">Information Architecture</h3></div>
+        <p class="desc">Structured the site into ten pages across four categories: reference dossiers, education, archive, and contact, with a single consistent navigation.</p>
+      </div>
+      <div class="dossier" data-file="WRK-03">
+        <div class="dossier-top"><h3 style="font-size:20px;">Visual Design</h3></div>
+        <p class="desc">Designed a "dossier" visual language: clipped file-corner cards, monospace data fields, and a charcoal-and-brass palette, to give the reference material a consistent, serious tone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Build Notes</span><h2>Tools &amp; process</h2></div>
+      </div>
+      <table class="compare">
+        <thead><tr><th>Layer</th><th>Approach</th></tr></thead>
+        <tbody>
+          <tr><th>Markup</th><td>Semantic HTML5, shared header/footer across 10 pages</td></tr>
+          <tr><th>Styling</th><td>Hand-written CSS with custom properties (design tokens), no framework</td></tr>
+          <tr><th>Typography</th><td>Playfair Display (headings), Inter (body), IBM Plex Mono (data/labels)</td></tr>
+          <tr><th>Imagery</th><td>Original blueprint-style SVG schematics, not licensed photography</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">G<span>REY</span></a>
+          <p>An independent reference on civilian firearms, ballistics and the history of small arms. Built for study, not for sale.</p>
+        </div>
+        <div>
+          <h5>Reference</h5>
+          <ul>
+            <li><a href="m4.html">M4 Carbine</a></li>
+            <li><a href="taurus.html">Taurus Arms</a></li>
+            <li><a href="ballistics.html">Ballistics 101</a></li>
+            <li><a href="history.html">History Timeline</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Site</h5>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="blog.html">Field Notes</a></li>
+            <li><a href="mywork.html">My Work</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Elsewhere</h5>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 GREY — Civilian Firearms &amp; Ballistics Reference</span>
+        <span>Educational use only &middot; Not affiliated with any manufacturer</span>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

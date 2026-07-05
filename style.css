@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
+
+/* ==========================================================================
+   GREY — Stylesheet (your palette + full site components)
+   Fonts & tokens are yours — everything below just extends them.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
+
+:root{
+    --background-color: #0D0D0D;
+    --section-color: #181818;
+    --primary-color: #C0C0C0;
+    --secondary-color: #8A8A8A;
+    --text-color: #FFFFFF;
+    --border-color: #3A3A3A;
+    --hover-color: #E5E5E5;
+
+    /* added — same family, just fills gaps the new components need */
+    --card-color: #141414;
+    --muted-color: #5E5E5E;
+    --overlay: rgba(0,0,0,0.55);
+
+    --font-family: 'Merriweather', serif;   /* headings */
+    --font-body: 'Open Sans', sans-serif;   /* paragraphs */
+    --font-label: 'Roboto', sans-serif;     /* nav / labels / buttons */
+
+    --container-width: 1200px;
+    --section-padding: 80px;
+    --border-radius: 12px;
+
+    --transition: 0.3s ease;
+    --shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+html{ font-family:var(--font-family); color:var(--text-color); }
+body{ background:var(--background-color); color:var(--text-color); line-height:1.8; overflow-x:hidden; font-family:var(--font-body); }
+
+.container, .wrap{ width:90%; max-width:var(--container-width); margin:auto; }
+section{ padding:var(--section-padding) 0; border-bottom:1px solid var(--border-color); }
+section:last-of-type{ border-bottom:none; }
+section.alt{ background:var(--section-color); }
+
+img{ max-width:100%; display:block; border-radius:var(--border-radius); }
+
+h1{ font-family:var(--font-family); font-size:48px; color:var(--primary-color); margin-bottom:20px; }
+h2{ font-family:var(--font-family); font-size:38px; color:var(--primary-color); margin-bottom:18px; }
+h3{ font-family:var(--font-family); font-size:30px; color:var(--primary-color); margin-bottom:16px; }
+h4{ font-family:var(--font-family); font-size:24px; color:var(--text-color); margin-bottom:14px; }
+h5{ font-family:var(--font-label); font-size:14px; letter-spacing:2px; text-transform:uppercase; color:var(--primary-color); margin-bottom:12px; }
+p{ color:var(--secondary-color); margin-bottom:20px; }
+
+a{ text-decoration:none; color:var(--text-color); transition:var(--transition); }
+a:hover{ color:var(--primary-color); }
+
+::selection{ background:var(--primary-color); color:#000; }
+a:focus-visible, button:focus-visible{ outline:2px solid var(--primary-color); outline-offset:3px; }
+
+/* ==========================================================================
+   Eyebrow / label text — used above every heading
+   ========================================================================== */
+
+.eyebrow{
+    font-family:var(--font-label);
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--primary-color);
+}
+
+/* ==========================================================================
+   Header / Nav
+   ========================================================================== */
+
+header.site-header{
+    position:sticky; top:0; z-index:100;
+    background:rgba(13,13,13,0.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border-color);
+}
+nav.main-nav{
+    max-width:var(--container-width); margin:0 auto;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 30px;
+}
+.brand{ font-family:var(--font-family); font-size:28px; letter-spacing:3px; color:var(--text-color); }
+.brand span{ color:var(--primary-color); }
+
+.nav-links{ display:flex; list-style:none; gap:26px; align-items:center; }
+.nav-links a{
+    font-family:var(--font-label); font-size:13px; font-weight:700;
+    letter-spacing:.05em; text-transform:uppercase; color:var(--text-color);
+    padding:6px 0; border-bottom:1px solid transparent;
+    transition:var(--transition);
+}
+.nav-links a:hover, .nav-links a.active{ color:var(--primary-color); border-bottom-color:var(--primary-color); }
+
+.nav-toggle{
+    display:none; background:none; border:1px solid var(--border-color);
+    color:var(--text-color); font-family:var(--font-label); font-size:12px;
+    padding:8px 12px; letter-spacing:.08em; cursor:pointer;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn, .cta-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:var(--font-label); font-size:13px; font-weight:700;
+    letter-spacing:.05em; text-transform:uppercase;
+    padding:14px 28px; border:2px solid var(--primary-color);
+    color:var(--text-color); border-radius:8px; cursor:pointer;
+    background:transparent;
+    transition:var(--transition);
+}
+.btn:hover, .cta-btn:hover{
+    background:var(--primary-color); color:#000;
+    transform:translateY(-3px); box-shadow:var(--shadow);
+}
+.btn.ghost{ border-color:var(--border-color); color:var(--secondary-color); }
+.btn.ghost:hover{ border-color:var(--primary-color); background:transparent; color:var(--primary-color); transform:translateY(-3px); }
+.btn-row{ display:flex; gap:16px; flex-wrap:wrap; }
+
+button{
+    background:var(--primary-color); color:#000; padding:12px 30px;
+    border:none; border-radius:6px; cursor:pointer; transition:var(--transition);
+}
+button:hover{ background:var(--hover-color); }
+
+/* ==========================================================================
+   HERO
+   📷 ADD YOUR IMAGE: put a file at images/hero.jpg (or any name) and set it
+   as the background on .hero-bg, OR drop an <img> inside .hero-frame — both
+   options are styled and ready below.
+   ========================================================================== */
+
+.hero{ background:radial-gradient(ellipse at 80% 0%, rgba(192,192,192,0.06), transparent 55%), var(--background-color); }
+.hero-grid{
+    max-width:var(--container-width); margin:0 auto; padding:90px 30px;
+    display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center;
+}
+.hero-copy{ display:flex; flex-direction:column; justify-content:center; max-width:600px; }
+.hero-copy .eyebrow{ margin-bottom:16px; }
+.hero p.lede{ font-family:var(--font-body); font-size:18px; color:var(--secondary-color); max-width:46ch; margin-bottom:30px; }
+
+/* Option A — background-image hero (fill in the url) */
+.hero-bg{
+    background-image:url("images/00.jpg"); /* 📷 REPLACE with your file */
+    background-size:cover; background-position:center;
+    width:100%; height:450px; border-radius:var(--border-radius);
+    overflow:hidden; box-shadow:var(--shadow);
+    position:relative;
+}
+.hero-bg::after{ /* subtle darkening so any overlaid text stays readable */
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 40%, var(--overlay) 100%);
+}
+
+/* Option B — <img> hero, used by the pages I already built */
+.hero-frame{
+    position:relative; border:1px solid var(--border-color);
+    padding:14px; background:var(--section-color); border-radius:var(--border-radius);
+    box-shadow:var(--shadow);
+}
+.hero-frame img{
+    border-radius:calc(var(--border-radius) - 6px);
+    filter:grayscale(65%) contrast(1.05);
+    transition:filter .5s ease, transform .5s ease;
+}
+.hero-frame:hover img{ filter:grayscale(0%) contrast(1.05); transform:scale(1.02); } /* photo "comes to life" on hover */
+
+/* ==========================================================================
+   Section headers
+   ========================================================================== */
+
+.section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:50px; flex-wrap:wrap; }
+.section-head h2{ margin-top:8px; }
+.section-head p{ max-width:44ch; }
+
+.page-header{ padding:60px 0 50px; border-bottom:1px solid var(--border-color); background:var(--section-color); }
+.page-header .eyebrow{ display:block; margin-bottom:12px; }
+.page-header p{ margin-top:12px; max-width:60ch; }
+
+/* ==========================================================================
+   Dossier / spec cards
+   📷 Want a small photo inside a card instead of just specs? Add
+   <img class="dossier-img" src="images/yourphoto.jpg"> right after
+   .dossier-top and it'll size + fade in correctly.
+   ========================================================================== */
+
+.dossier{
+    position:relative; background:var(--card-color);
+    border:1px solid var(--border-color); border-radius:var(--border-radius);
+    padding:28px; transition:var(--transition), box-shadow .3s ease;
+}
+.dossier:hover{ border-color:var(--primary-color); box-shadow:var(--shadow); transform:translateY(-4px); }
+.dossier-top{ display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border-color); padding-bottom:14px; margin-bottom:18px; }
+.dossier-top h3{ font-size:24px; margin-bottom:0; }
+.dossier-top .tag{ font-family:var(--font-label); font-size:11px; color:var(--primary-color); letter-spacing:.1em; text-transform:uppercase; }
+.dossier-img{ width:100%; height:180px; object-fit:cover; margin-bottom:16px; filter:grayscale(60%); transition:filter .4s ease, transform .4s ease; }
+.dossier-img:hover{ filter:grayscale(0%); transform:scale(1.03); }
+
+.spec-list{ display:grid; gap:9px; margin-bottom:16px; }
+.spec-row{ display:flex; justify-content:space-between; gap:12px; font-family:var(--font-label); font-size:13px; }
+.spec-row .k{ color:var(--muted-color); text-transform:uppercase; letter-spacing:.05em; }
+.spec-row .v{ color:var(--text-color); text-align:right; }
+.dossier p.desc{ color:var(--secondary-color); font-size:15px; margin-bottom:0; }
+
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.grid-3{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; }
+
+/* ==========================================================================
+   Fact grid
+   ========================================================================== */
+
+.fact-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:1px; background:var(--border-color); border:1px solid var(--border-color); border-radius:var(--border-radius); overflow:hidden; }
+.fact{ background:var(--background-color); padding:28px 22px; transition:background .3s ease; }
+.fact:hover{ background:var(--section-color); }
+.fact .num{ font-family:var(--font-label); color:var(--primary-color); font-size:12px; letter-spacing:.1em; margin-bottom:10px; display:block; }
+.fact .big{ font-family:var(--font-family); font-size:32px; color:var(--text-color); margin-bottom:6px; display:inline; }
+.fact .lbl{ color:var(--secondary-color); font-size:13.5px; }
+
+/* ==========================================================================
+   Timeline
+   ========================================================================== */
+
+.timeline{ position:relative; padding-left:36px; }
+.timeline::before{ content:""; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border-color); }
+.tl-item{ position:relative; padding-bottom:44px; }
+.tl-item:last-child{ padding-bottom:0; }
+.tl-item::before{ content:""; position:absolute; left:-36px; top:4px; width:11px; height:11px; background:var(--background-color); border:2px solid var(--primary-color); border-radius:50%; transition:var(--transition); }
+.tl-item:hover::before{ background:var(--primary-color); }
+.tl-item .yr{ font-family:var(--font-label); color:var(--primary-color); font-size:13px; letter-spacing:.08em; display:block; margin-bottom:6px; }
+.tl-item h4{ margin-bottom:8px; }
+.tl-item p{ max-width:62ch; margin-bottom:0; }
+
+/* ==========================================================================
+   Compare table
+   ========================================================================== */
+
+.compare{ width:100%; border-collapse:collapse; font-size:14px; border-radius:var(--border-radius); overflow:hidden; }
+.compare th, .compare td{ border:1px solid var(--border-color); padding:15px 18px; text-align:left; }
+.compare thead th{ font-family:var(--font-label); text-transform:uppercase; letter-spacing:.06em; font-size:12px; color:var(--primary-color); background:var(--section-color); }
+.compare tbody th{ font-family:var(--font-label); color:var(--muted-color); font-size:12px; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
+.compare tbody td{ color:var(--text-color); }
+.compare tbody tr:hover td, .compare tbody tr:hover th{ background:rgba(192,192,192,0.05); }
+
+/* ==========================================================================
+   Blog / post list
+   ========================================================================== */
+
+.post-list{ display:grid; gap:1px; background:var(--border-color); border:1px solid var(--border-color); border-radius:var(--border-radius); overflow:hidden; }
+.post{ background:var(--background-color); padding:30px; display:grid; grid-template-columns:130px 1fr; gap:26px; align-items:baseline; transition:background .3s ease; }
+.post:hover{ background:var(--section-color); }
+.post .date{ font-family:var(--font-label); color:var(--muted-color); font-size:12.5px; letter-spacing:.05em; }
+.post h3{ font-size:21px; margin-bottom:8px; }
+.post p{ font-size:15px; max-width:66ch; margin-bottom:8px; }
+.post .read{ font-family:var(--font-label); font-size:12px; color:var(--primary-color); letter-spacing:.06em; }
+
+/* ==========================================================================
+   Callout quote
+   ========================================================================== */
+
+.callout{
+    border-left:3px solid var(--primary-color); padding:6px 0 6px 26px;
+    color:var(--secondary-color); font-family:var(--font-family); font-style:italic;
+    font-size:20px; max-width:68ch;
+}
+
+/* ==========================================================================
+   Gallery
+   📷 Drop as many photos as you like into images/ and give each <figure>
+   an <img src="images/yourfile.jpg">. Grayscale → color + zoom on hover
+   is already wired up.
+   ========================================================================== */
+
+.gallery-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+.gallery-grid figure{
+    border:1px solid var(--border-color); background:var(--section-color);
+    padding:10px; border-radius:var(--border-radius); overflow:hidden;
+    transition:var(--transition), box-shadow .3s ease;
+}
+.gallery-grid figure:hover{ box-shadow:var(--shadow); transform:translateY(-4px); }
+.gallery-grid img{ filter:grayscale(75%) contrast(1.05); transition:filter .5s ease, transform .5s ease; border-radius:6px; }
+.gallery-grid figure:hover img{ filter:grayscale(0%); transform:scale(1.04); }
+.gallery-grid figcaption{ font-family:var(--font-label); font-size:11.5px; color:var(--muted-color); letter-spacing:.04em; margin-top:10px; text-transform:uppercase; }
+
+/* ==========================================================================
+   Contact form
+   ========================================================================== */
+
+.form-grid{ display:grid; gap:18px; max-width:560px; }
+label{ display:block; font-family:var(--font-label); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted-color); margin-bottom:8px; }
+input, textarea{
+    width:100%; background:var(--section-color); border:1px solid var(--border-color);
+    color:var(--text-color); padding:13px 14px; font-family:var(--font-body); font-size:14.5px;
+    border-radius:6px; transition:border-color .2s ease;
+}
+input:focus, textarea:focus{ outline:none; border-color:var(--primary-color); }
+textarea{ resize:vertical; min-height:130px; }
+.contact-info{ display:grid; gap:22px; }
+.contact-info .item .eyebrow{ display:block; margin-bottom:6px; }
+.contact-info .item .val{ font-size:16px; color:var(--text-color); }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+footer.site-footer{ background:var(--section-color); border-top:1px solid var(--border-color); padding:56px 0 30px; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; }
+.footer-grid h5{ margin-bottom:16px; }
+.footer-grid ul{ list-style:none; display:grid; gap:10px; }
+.footer-grid a{ color:var(--secondary-color); font-size:14px; }
+.footer-grid a:hover{ color:var(--text-color); }
+.footer-brand .brand{ display:inline-block; margin-bottom:14px; }
+.footer-brand p{ color:var(--muted-color); font-size:13.5px; max-width:34ch; }
+.footer-bottom{
+    border-top:1px solid var(--border-color); padding-top:22px;
+    display:flex; justify-content:space-between; color:var(--muted-color);
+    font-family:var(--font-label); font-size:11.5px; letter-spacing:.04em; flex-wrap:wrap; gap:10px;
+}
+
+/* ==========================================================================
+   Fade-in-up effect for hero content on load
+   ========================================================================== */
+
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+.hero-copy > *{ animation:fadeUp .7s ease both; }
+.hero-copy .eyebrow{ animation-delay:.05s; }
+.hero-copy h1{ animation-delay:.15s; }
+.hero-copy .lede{ animation-delay:.25s; }
+.hero-copy .btn-row{ animation-delay:.35s; }
+
+@media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; animation:none !important; }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 900px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-bg, .hero-frame{ width:100%; }
+    .grid-2, .grid-3{ grid-template-columns:1fr; }
+    .fact-grid{ grid-template-columns:repeat(2, 1fr); }
+    .footer-grid{ grid-template-columns:1fr 1fr; }
+    .gallery-grid{ grid-template-columns:repeat(2, 1fr); }
+    .post{ grid-template-columns:1fr; }
+}
+@media (max-width: 640px){
+    .nav-links{
+        display:none; position:absolute; top:100%; left:0; right:0;
+        flex-direction:column; align-items:flex-start; gap:0;
+        background:var(--background-color); border-bottom:1px solid var(--border-color);
+        padding:8px 20px 18px;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-links a{ width:100%; padding:12px 0; border-bottom:1px solid var(--border-color); }
+    .nav-toggle{ display:inline-block; }
+    .fact-grid{ grid-template-columns:1fr; }
+    .footer-grid{ grid-template-columns:1fr; }
+    .gallery-grid{ grid-template-columns:1fr; }
+    header, nav.main-nav{ padding:16px 20px; }
+}
